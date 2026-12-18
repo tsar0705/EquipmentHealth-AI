@@ -1,0 +1,111 @@
+<UserControl x:Class="EquipmentHealthAI.Wpf.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="http://oxyplot.org/wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,4,12">
+            <!-- Filter Bar -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Product Variant:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                    <ComboBox ItemsSource="{Binding ProductTypeOptions}"
+                              SelectedItem="{Binding SelectedProductType}"
+                              Width="90" Margin="0,0,18,0" />
+
+                    <TextBlock Text="Risk Tier:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                    <ComboBox ItemsSource="{Binding RiskTierOptions}"
+                              SelectedItem="{Binding SelectedRiskTier}"
+                              Width="110" Margin="0,0,18,0" />
+
+                    <TextBlock Text="Batch ID:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding BatchIdText, UpdateSourceTrigger=PropertyChanged}"
+                             Width="80" Margin="0,0,12,0" VerticalContentAlignment="Center" />
+
+                    <Button Content="Apply / Refresh"
+                            Command="{Binding LoadCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" />
+                </WrapPanel>
+            </Border>
+
+            <!-- Loading / Empty / Error / Disconnected Banner -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Visibility="{Binding IsReady, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                    Margin="0,0,0,12">
+                <StackPanel>
+                    <ProgressBar IsIndeterminate="True" Height="5" Margin="0,0,0,8"
+                                 Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <TextBlock Text="{Binding StatusMessage}"
+                               FontSize="14" Foreground="{StaticResource SlateTextPrimaryBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- KPI Cards -->
+            <UniformGrid Columns="4" Margin="0,0,0,12"
+                         Visibility="{Binding IsReady, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Total Observations" FontSize="12" Foreground="{StaticResource SlateTextSecondaryBrush}" />
+                        <TextBlock Text="{Binding TotalObservations, StringFormat={}{0:N0}}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="4,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="Predicted Failures" FontSize="12" Foreground="{StaticResource SlateTextSecondaryBrush}" />
+                        <TextBlock Text="{Binding PredictedFailureCount, StringFormat={}{0:N0}}" FontSize="22" FontWeight="Bold" Foreground="#EA580C" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="4,0,4,0">
+                    <StackPanel>
+                        <TextBlock Text="High / Critical Risk" FontSize="12" Foreground="{StaticResource SlateTextSecondaryBrush}" />
+                        <TextBlock Text="{Binding HighRiskCount, StringFormat={}{0:N0}}" FontSize="22" FontWeight="Bold" Foreground="#DC2626" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Avg Failure Probability" FontSize="12" Foreground="{StaticResource SlateTextSecondaryBrush}" />
+                        <TextBlock Text="{Binding AvgFailureProbability, StringFormat={}{0:P2}}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Charts Row 1 -->
+            <Grid Visibility="{Binding IsReady, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource CardBorderStyle}" Grid.Column="0" Margin="0,0,6,0" Height="300">
+                    <oxy:PlotView Model="{Binding RiskDistributionPlot}" />
+                </Border>
+                <Border Style="{StaticResource CardBorderStyle}" Grid.Column="1" Margin="6,0,0,0" Height="300">
+                    <oxy:PlotView Model="{Binding ToolWearPlot}" />
+                </Border>
+            </Grid>
+
+            <!-- Charts Row 2 -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Visibility="{Binding IsReady, Converter={StaticResource BoolToVisibilityConverter}}"
+                    Height="320" Margin="0,0,0,12">
+                <oxy:PlotView Model="{Binding TorqueSpeedPlot}" />
+            </Border>
+
+            <!-- Sensor Statistics Table -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Visibility="{Binding IsReady, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Text="Operational Sensor Statistics (Filtered Subset)"
+                               FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <DataGrid ItemsSource="{Binding SensorStats}" AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Sensor" Binding="{Binding Key}" Width="*" />
+                            <DataGridTextColumn Header="Min" Binding="{Binding Value.Min, StringFormat={}{0:N2}}" Width="110" />
+                            <DataGridTextColumn Header="Average" Binding="{Binding Value.Avg, StringFormat={}{0:N2}}" Width="110" />
+                            <DataGridTextColumn Header="Max" Binding="{Binding Value.Max, StringFormat={}{0:N2}}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

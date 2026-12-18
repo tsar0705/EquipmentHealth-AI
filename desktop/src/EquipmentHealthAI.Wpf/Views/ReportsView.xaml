@@ -1,0 +1,52 @@
+<UserControl x:Class="EquipmentHealthAI.Wpf.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource CardBorderStyle}" Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Export Equipment Health Reports" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
+                <WrapPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <TextBlock Text="Variant:" VerticalAlignment="Center" Margin="0,0,6,0" FontWeight="SemiBold" />
+                    <ComboBox ItemsSource="{Binding ProductTypeOptions}" SelectedItem="{Binding SelectedProductType}" Width="80" Margin="0,0,14,0" />
+
+                    <TextBlock Text="Risk Tier:" VerticalAlignment="Center" Margin="0,0,6,0" FontWeight="SemiBold" />
+                    <ComboBox ItemsSource="{Binding RiskTierOptions}" SelectedItem="{Binding SelectedRiskTier}" Width="105" Margin="0,0,14,0" />
+
+                    <TextBlock Text="Batch ID:" VerticalAlignment="Center" Margin="0,0,6,0" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding BatchIdText, UpdateSourceTrigger=PropertyChanged}" Width="75" Margin="0,0,16,0" />
+
+                    <Button Content="Export CSV..." Command="{Binding ExportCsvCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0" />
+                    <Button Content="Export PDF..." Command="{Binding ExportPdfCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                </WrapPanel>
+                <ProgressBar IsIndeterminate="True" Height="5" Margin="0,0,0,8"
+                             Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibilityConverter}}" />
+                <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource CardBorderStyle}" Grid.Row="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Local Report Export History" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <DataGrid Grid.Row="1" ItemsSource="{Binding HistoryItems}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                        <DataGridTextColumn Header="Format" Binding="{Binding ReportFormat}" Width="75" />
+                        <DataGridTextColumn Header="Filename" Binding="{Binding Filename}" Width="*" />
+                        <DataGridTextColumn Header="Rows" Binding="{Binding ObservationCount, StringFormat={}{0:N0}}" Width="90" />
+                        <DataGridTextColumn Header="Model Ver" Binding="{Binding ModelVersion}" Width="90" />
+                        <DataGridTextColumn Header="Generated (UTC)" Binding="{Binding GeneratedAtUtc}" Width="210" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

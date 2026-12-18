@@ -1,0 +1,81 @@
+<UserControl x:Class="EquipmentHealthAI.Wpf.Views.ExplorerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Filter & Sort Controls -->
+        <Border Style="{StaticResource CardBorderStyle}" Grid.Row="0" Margin="0,0,0,12">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Variant:" VerticalAlignment="Center" Margin="0,0,6,0" FontWeight="SemiBold" />
+                <ComboBox ItemsSource="{Binding ProductTypeOptions}" SelectedItem="{Binding SelectedProductType}" Width="75" Margin="0,0,14,0" />
+
+                <TextBlock Text="Risk Tier:" VerticalAlignment="Center" Margin="0,0,6,0" FontWeight="SemiBold" />
+                <ComboBox ItemsSource="{Binding RiskTierOptions}" SelectedItem="{Binding SelectedRiskTier}" Width="100" Margin="0,0,14,0" />
+
+                <TextBlock Text="Batch ID:" VerticalAlignment="Center" Margin="0,0,6,0" FontWeight="SemiBold" />
+                <TextBox Text="{Binding BatchIdText, UpdateSourceTrigger=PropertyChanged}" Width="65" Margin="0,0,14,0" />
+
+                <TextBlock Text="Sort:" VerticalAlignment="Center" Margin="0,0,6,0" FontWeight="SemiBold" />
+                <ComboBox ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" Width="180" Margin="0,0,14,0" />
+
+                <Button Content="Apply" Command="{Binding ApplyFiltersCommand}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,10,0" />
+                <Button Content="Inspect Selected" Command="{Binding InspectSelectedCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+            </WrapPanel>
+        </Border>
+
+        <!-- Virtualized DataGrid -->
+        <Border Style="{StaticResource CardBorderStyle}" Grid.Row="1">
+            <DataGrid ItemsSource="{Binding Observations}"
+                      SelectedItem="{Binding SelectedObservation}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      EnableRowVirtualization="True"
+                      EnableColumnVirtualization="True"
+                      VirtualizingPanel.IsVirtualizing="True"
+                      VirtualizingPanel.VirtualizationMode="Recycling"
+                      HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                    <DataGridTextColumn Header="Batch" Binding="{Binding BatchId}" Width="60" />
+                    <DataGridTextColumn Header="Product ID" Binding="{Binding ProductId}" Width="95" />
+                    <DataGridTextColumn Header="Variant" Binding="{Binding ProductType}" Width="65" />
+                    <DataGridTextColumn Header="Air T [K]" Binding="{Binding AirTempK, StringFormat={}{0:N1}}" Width="80" />
+                    <DataGridTextColumn Header="Proc T [K]" Binding="{Binding ProcessTempK, StringFormat={}{0:N1}}" Width="80" />
+                    <DataGridTextColumn Header="Speed [rpm]" Binding="{Binding RotationalSpeedRpm, StringFormat={}{0:N0}}" Width="90" />
+                    <DataGridTextColumn Header="Torque [Nm]" Binding="{Binding TorqueNm, StringFormat={}{0:N1}}" Width="90" />
+                    <DataGridTextColumn Header="Wear [min]" Binding="{Binding ToolWearMin, StringFormat={}{0:N0}}" Width="85" />
+                    <DataGridTextColumn Header="Failure Prob" Binding="{Binding FailureProbability, StringFormat={}{0:P2}}" Width="95" />
+                    <DataGridTextColumn Header="Classification" Binding="{Binding PredictedFailure, Converter={StaticResource BinaryPredictionConverter}}" Width="110" />
+                    <DataGridTemplateColumn Header="Demo Risk Tier" Width="105">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding RiskTier}" FontWeight="Bold"
+                                           Foreground="{Binding RiskTier, Converter={StaticResource RiskTierToBrushConverter}}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Pagination Footer -->
+        <Border Style="{StaticResource CardBorderStyle}" Grid.Row="2" Margin="0,12,0,0">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button Content="Previous" Command="{Binding PreviousPageCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
+                    <TextBlock VerticalAlignment="Center" Margin="4,0,12,0">
+                        <Run Text="Page " /><Run Text="{Binding CurrentPage, Mode=OneWay}" /><Run Text=" / " /><Run Text="{Binding TotalPages, Mode=OneWay}" />
+                    </TextBlock>
+                    <Button Content="Next" Command="{Binding NextPageCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                </StackPanel>
+                <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Foreground="{StaticResource SlateTextSecondaryBrush}" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

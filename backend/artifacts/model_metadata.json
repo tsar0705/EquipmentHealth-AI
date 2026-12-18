@@ -1,0 +1,236 @@
+{
+  "model_name": "RandomForest (Calibrated: sigmoid)",
+  "base_estimator": "RandomForest",
+  "model_version": "1.0.0",
+  "training_date_utc": "2026-12-18T17:59:56.108120+00:00",
+  "random_seed": 42,
+  "dataset_source": "UCI AI4I 2020 Predictive Maintenance Dataset (Synthetic, CC BY 4.0)",
+  "dataset_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "dependency_versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "feature_schema": {
+    "allowed_features": [
+      "Type",
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]"
+    ],
+    "excluded_features": [
+      "UDI",
+      "Product ID",
+      "Machine failure",
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ],
+    "derived_features": [
+      "temp_diff_k",
+      "mechanical_power_w",
+      "overstrain_index"
+    ]
+  },
+  "evaluation_methodology": "80/20 stratified train-dev / held-out test split; 5-fold StratifiedKFold CV on train-dev for model selection, calibration, and F1-optimal threshold selection; single evaluation on held-out test set plus contiguous-block (80/20 row order) sensitivity analysis.",
+  "calibration_method": "sigmoid",
+  "selected_classification_threshold": 0.2993,
+  "risk_tier_thresholds_demonstration": {
+    "Low": [
+      0.0,
+      0.25
+    ],
+    "Moderate": [
+      0.25,
+      0.5
+    ],
+    "High": [
+      0.5,
+      0.75
+    ],
+    "Critical": [
+      0.75,
+      1.0
+    ]
+  },
+  "cv_comparison_train_dev": {
+    "DummyClassifier": {
+      "threshold": 0.0,
+      "precision": 0.0339,
+      "recall": 1.0,
+      "f1_score": 0.0655,
+      "pr_auc": 0.0341,
+      "roc_auc": 0.5026,
+      "brier_score": 0.06675,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 7729,
+        "fn": 0,
+        "tp": 271
+      }
+    },
+    "LogisticRegression": {
+      "threshold": 0.9218,
+      "precision": 0.5349,
+      "recall": 0.4244,
+      "f1_score": 0.4733,
+      "pr_auc": 0.4552,
+      "roc_auc": 0.9223,
+      "brier_score": 0.10941,
+      "confusion_matrix": {
+        "tn": 7629,
+        "fp": 100,
+        "fn": 156,
+        "tp": 115
+      }
+    },
+    "RandomForest": {
+      "threshold": 0.385,
+      "precision": 0.9573,
+      "recall": 0.8266,
+      "f1_score": 0.8871,
+      "pr_auc": 0.8903,
+      "roc_auc": 0.9702,
+      "brier_score": 0.00863,
+      "confusion_matrix": {
+        "tn": 7719,
+        "fp": 10,
+        "fn": 47,
+        "tp": 224
+      }
+    },
+    "HistGradientBoosting": {
+      "threshold": 0.7161,
+      "precision": 0.9652,
+      "recall": 0.8192,
+      "f1_score": 0.8862,
+      "pr_auc": 0.8815,
+      "roc_auc": 0.9686,
+      "brier_score": 0.00715,
+      "confusion_matrix": {
+        "tn": 7721,
+        "fp": 8,
+        "fn": 49,
+        "tp": 222
+      }
+    }
+  },
+  "held_out_test_comparison": {
+    "DummyClassifier": {
+      "threshold": 0.0,
+      "precision": 0.034,
+      "recall": 1.0,
+      "f1_score": 0.0658,
+      "pr_auc": 0.0338,
+      "roc_auc": 0.4966,
+      "brier_score": 0.068,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 1932,
+        "fn": 0,
+        "tp": 68
+      }
+    },
+    "LogisticRegression": {
+      "threshold": 0.9218,
+      "precision": 0.5319,
+      "recall": 0.3676,
+      "f1_score": 0.4348,
+      "pr_auc": 0.4297,
+      "roc_auc": 0.9385,
+      "brier_score": 0.10416,
+      "confusion_matrix": {
+        "tn": 1910,
+        "fp": 22,
+        "fn": 43,
+        "tp": 25
+      }
+    },
+    "RandomForest": {
+      "threshold": 0.385,
+      "precision": 0.9655,
+      "recall": 0.8235,
+      "f1_score": 0.8889,
+      "pr_auc": 0.8735,
+      "roc_auc": 0.9726,
+      "brier_score": 0.00921,
+      "confusion_matrix": {
+        "tn": 1930,
+        "fp": 2,
+        "fn": 12,
+        "tp": 56
+      }
+    },
+    "HistGradientBoosting": {
+      "threshold": 0.7161,
+      "precision": 0.9828,
+      "recall": 0.8382,
+      "f1_score": 0.9048,
+      "pr_auc": 0.8998,
+      "roc_auc": 0.977,
+      "brier_score": 0.0063,
+      "confusion_matrix": {
+        "tn": 1931,
+        "fp": 1,
+        "fn": 11,
+        "tp": 57
+      }
+    }
+  },
+  "winner_raw_held_out_test": {
+    "threshold": 0.385,
+    "precision": 0.9655,
+    "recall": 0.8235,
+    "f1_score": 0.8889,
+    "pr_auc": 0.8735,
+    "roc_auc": 0.9726,
+    "brier_score": 0.00921,
+    "confusion_matrix": {
+      "tn": 1930,
+      "fp": 2,
+      "fn": 12,
+      "tp": 56
+    }
+  },
+  "winner_calibrated_held_out_test": {
+    "threshold": 0.2993,
+    "precision": 0.9333,
+    "recall": 0.8235,
+    "f1_score": 0.875,
+    "pr_auc": 0.8733,
+    "roc_auc": 0.9768,
+    "brier_score": 0.00776,
+    "confusion_matrix": {
+      "tn": 1928,
+      "fp": 4,
+      "fn": 12,
+      "tp": 56
+    }
+  },
+  "contiguous_block_sensitivity_test": {
+    "threshold": 0.2993,
+    "precision": 0.9333,
+    "recall": 0.7179,
+    "f1_score": 0.8116,
+    "pr_auc": 0.7772,
+    "roc_auc": 0.9656,
+    "brier_score": 0.00612,
+    "confusion_matrix": {
+      "tn": 1959,
+      "fp": 2,
+      "fn": 11,
+      "tp": 28
+    }
+  },
+  "known_limitations": [
+    "Trained on synthetic UCI AI4I 2020 data; not validated on real industrial machinery.",
+    "Outputs represent statistical failure risk for current sensor readings, not future failure forecasting or RUL.",
+    "Risk-tier thresholds are configurable demonstration values, not industrial safety limits.",
+    "Random failures (RNF) occur independently of sensor inputs (~0.1% rate), creating an irreducible error floor."
+  ]
+}

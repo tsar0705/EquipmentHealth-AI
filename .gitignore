@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Data & Local Artifacts
+data/raw/
+*.db
+*.db-wal
+*.db-shm
+backend/artifacts/*.joblib
+
+# .NET / Visual Studio / Rider
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+*.trx
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/

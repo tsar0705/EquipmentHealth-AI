@@ -1,0 +1,72 @@
+name: EquipmentHealth AI CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  windows-wpf-verification:
+    name: Windows C# WPF Build & xUnit Tests
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Verify .NET SDK
+        run: dotnet --info
+
+      - name: Restore NuGet packages
+        run: dotnet restore desktop/EquipmentHealthAI.sln
+
+      - name: Build WPF solution
+        run: dotnet build desktop/EquipmentHealthAI.sln --no-restore --configuration Release
+
+      - name: Run xUnit tests
+        run: dotnet test desktop/EquipmentHealthAI.sln --no-build --configuration Release --logger "trx;LogFileName=wpf-test-results.trx" --results-directory TestResults
+
+      - name: Upload xUnit test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-xunit-test-results
+          path: TestResults/wpf-test-results.trx
+          if-no-files-found: warn
+
+  python-backend-verification:
+    name: Python Backend & ML Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements.txt
+
+      - name: Verify dependency integrity
+        run: python -m pip check
+
+      - name: Run pytest suite
+        run: python -m pytest backend/tests -v --junitxml=pytest-results.xml
+
+      - name: Upload pytest results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-pytest-results
+          path: pytest-results.xml
+          if-no-files-found: warn

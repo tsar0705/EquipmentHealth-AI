@@ -1,0 +1,148 @@
+{
+  "source": "UCI Machine Learning Repository #601 (ai4i2020.csv)",
+  "license": "CC BY 4.0 (Stephan Matzka, HTW Berlin, 2020)",
+  "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "shape": {
+    "rows": 10000,
+    "columns": 14
+  },
+  "columns": [
+    "UDI",
+    "Product ID",
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "dtypes": {
+    "UDI": "int64",
+    "Product ID": "object",
+    "Type": "object",
+    "Air temperature [K]": "float64",
+    "Process temperature [K]": "float64",
+    "Rotational speed [rpm]": "int64",
+    "Torque [Nm]": "float64",
+    "Tool wear [min]": "int64",
+    "Machine failure": "int64",
+    "TWF": "int64",
+    "HDF": "int64",
+    "PWF": "int64",
+    "OSF": "int64",
+    "RNF": "int64"
+  },
+  "missing_values": {
+    "UDI": 0,
+    "Product ID": 0,
+    "Type": 0,
+    "Air temperature [K]": 0,
+    "Process temperature [K]": 0,
+    "Rotational speed [rpm]": 0,
+    "Torque [Nm]": 0,
+    "Tool wear [min]": 0,
+    "Machine failure": 0,
+    "TWF": 0,
+    "HDF": 0,
+    "PWF": 0,
+    "OSF": 0,
+    "RNF": 0
+  },
+  "duplicate_rows": 0,
+  "duplicate_udi": 0,
+  "duplicate_product_id": 0,
+  "class_distribution": {
+    "normal_0": 9661,
+    "failure_1": 339,
+    "failure_rate": 0.0339
+  },
+  "product_quality_variants": {
+    "counts": {
+      "L": 6000,
+      "M": 2997,
+      "H": 1003
+    },
+    "failure_rates": {
+      "H": 0.0209,
+      "L": 0.0392,
+      "M": 0.0277
+    }
+  },
+  "failure_modes": {
+    "counts": {
+      "TWF": 46,
+      "HDF": 115,
+      "PWF": 95,
+      "OSF": 98,
+      "RNF": 19
+    },
+    "overlapping_rows_gt_1_mode": 24,
+    "mode_flag_1_but_machine_failure_0": 18,
+    "machine_failure_1_but_no_mode_flag": 9
+  },
+  "sensor_stats": {
+    "Air temperature [K]": {
+      "mean": 300.0049,
+      "std": 2.0003,
+      "min": 295.3,
+      "q25": 298.3,
+      "median": 300.1,
+      "q75": 301.5,
+      "max": 304.5,
+      "iqr_outliers": 0
+    },
+    "Process temperature [K]": {
+      "mean": 310.0056,
+      "std": 1.4837,
+      "min": 305.7,
+      "q25": 308.8,
+      "median": 310.1,
+      "q75": 311.1,
+      "max": 313.8,
+      "iqr_outliers": 0
+    },
+    "Rotational speed [rpm]": {
+      "mean": 1538.7761,
+      "std": 179.2841,
+      "min": 1168.0,
+      "q25": 1423.0,
+      "median": 1503.0,
+      "q75": 1612.0,
+      "max": 2886.0,
+      "iqr_outliers": 418
+    },
+    "Torque [Nm]": {
+      "mean": 39.9869,
+      "std": 9.9689,
+      "min": 3.8,
+      "q25": 33.2,
+      "median": 40.1,
+      "q75": 46.8,
+      "max": 76.6,
+      "iqr_outliers": 69
+    },
+    "Tool wear [min]": {
+      "mean": 107.951,
+      "std": 63.6541,
+      "min": 0.0,
+      "q25": 53.0,
+      "median": 108.0,
+      "q75": 162.0,
+      "max": 253.0,
+      "iqr_outliers": 0
+    }
+  },
+  "sensor_corr_with_machine_failure": {
+    "Air temperature [K]": 0.0826,
+    "Process temperature [K]": 0.0359,
+    "Rotational speed [rpm]": -0.0442,
+    "Torque [Nm]": 0.1913,
+    "Tool wear [min]": 0.1054
+  }
+}
