@@ -49,11 +49,14 @@
 - [x] **5.1** Audit `.gitignore`, secrets/personal paths, and `.github/workflows/ci.yml` for clean CI execution; prepare initial local Git commit.
 - [x] **5.2** Refine ViewModels (`DashboardViewModel`, `ObservationsViewModel`, `ObservationDetailViewModel`) with monotonic `_requestSequence` stale-response guards and clarify full-dataset vs. 500-observation chart titles.
 - [x] **5.3** Close Phase 3 verification gaps: verify standalone `POST /api/predict/single` (positive & negative `422` tests) and inspect extracted PDF text via `pypdf.PdfReader` (`43 passed` in `pytest`, `0` warnings/errors in Debug & Release builds).
-- [ ] **5.4** Push to private GitHub repo `EquipmentHealth-AI` and verify GitHub Actions CI run (`windows-wpf-verification` + `python-backend-verification`) — *Awaiting user authorization to push*.
-- [ ] **5.5** Execute interactive WPF runtime verification (15 workflows) and capture `docs/screenshots/` in an authorized Windows environment — *Blocked on this host by Windows Smart App Control (`0x800711C7`)*.
+- [x] **5.4** Push to GitHub repo `https://github.com/tsar0705/EquipmentHealth-AI` (`master`, commit `ff28177`) and verify GitHub Actions CI run `50359999942` (`windows-wpf-verification`: 15/15 xUnit passed; `python-backend-verification`: 43/43 pytest passed). *Note: GitHub API reports `private: false` — user action needed to set repository visibility to Private.*
+- [ ] **5.5** Execute interactive WPF runtime verification (15 workflows) and capture `docs/screenshots/` in an authorized interactive Windows environment — *Blocked on this host by Windows Smart App Control (`0x800711C7`)*.
 
 ---
 
 ## Phase 6: Comprehensive Testing, Documentation & Packaging
-- [ ] **6.1** Execute full `pytest` and `dotnet test` suites and manual end-to-end verification checklist.
-- [ ] **6.2** Finalize `README.md` with model metrics, reliability diagram, attribution, and clean Git history.
+- [x] **6.1** Investigate Python CI warning (`StarletteDeprecationWarning` from `starlette 1.0.0` + `httpx 0.28.1`), update `test_health.py` to use `with TestClient(app) as client:`, and run final regression (`43 passed`, Release build `0` warnings/errors).
+- [x] **6.2** Create reproducible relative-path PowerShell scripts (`scripts/setup_backend.ps1`, `scripts/start_backend.ps1`, `scripts/start_desktop.ps1`) and finalize `README.md`, `USER_GUIDE.md`, `INTERVIEW_GUIDE.md`, `CHANGELOG.md`, and `PHASE_6_REPORT.md`.
+- [x] **6.3** Produce reproducible `.NET 10` Release build (`desktop/src/EquipmentHealthAI.Wpf/bin/Release/net10.0-windows/EquipmentHealthAI.Wpf.exe`) and commit Phase 6 locally.
+- [ ] **6.4** Push Phase 6 commit to GitHub and re-verify CI — *Held because `GET /repos/tsar0705/EquipmentHealth-AI` still reports `"private": false` (public); awaiting user privacy change before pushing*.
+- [ ] **6.5** Complete interactive WPF desktop verification & `docs/screenshots/` in an authorized Windows environment — *Release Candidate (`v0.6.0-rc.1`) pending interactive verification due to Smart App Control (`0x800711C7`) on this host*.

@@ -1,10 +1,19 @@
 # Phase 5 Report – Integration, CI Preparation & Verification
 
-## 1. GitHub Actions CI Preparation Status
+## 1. GitHub Actions CI Verification Results
 
-- **Repository Audit**: Verified `.gitignore` excludes `.venv/`, `data/raw/`, `*.db*`, `backend/artifacts/*.joblib`, `bin/`, `obj/`, `TestResults/`, and `.pytest_cache/`. No secrets, credentials, or personal paths exist in source code or workflow files.
-- **CI Workflow (`.github/workflows/ci.yml`)**: Ready for `windows-latest` (`.NET 10.0.x` restore, Release build, `dotnet test`, `.trx` artifact upload) and `ubuntu-latest` (Python `3.14`, pinned `backend/requirements.txt`, `pip check`, `pytest`, `.xml` artifact upload).
-- **CI Execution Status**: **Pending** — local initial commit prepared; awaiting user authorization before pushing to private GitHub repository `EquipmentHealth-AI`.
+- **GitHub Repository URL**: `https://github.com/tsar0705/EquipmentHealth-AI`
+- **Repository Visibility Finding**: GitHub API (`GET /repos/tsar0705/EquipmentHealth-AI`) returned `"private": false` (public). Per policy, visibility was **not** modified by the agent; please switch the repository to **Private** in GitHub Settings (`Settings -> Danger Zone -> Change repository visibility`).
+- **Pushed Branch & Commit**: `master` (`ff28177`)
+- **GitHub Actions Workflow Run URL**: `https://github.com/tsar0705/EquipmentHealth-AI/actions/runs/50359999942` (Status: `completed`, Conclusion: `success`)
+- **Job 1 — `Windows C# WPF Build & xUnit Tests`** (`windows-latest`, `.NET 10.0.x`):
+  - Release Build: **`0 Warning(s)`, `0 Error(s)`**
+  - `xUnit` Results: **`15 passed, 0 failed, 0 skipped` (`Total: 15`, Duration: `383 ms`)**
+  - Artifact uploaded: `windows-xunit-test-results` (`wpf-test-results.trx`)
+- **Job 2 — `Python Backend & ML Tests`** (`ubuntu-latest`, Python `3.14`):
+  - Dependency check (`python -m pip check`): **`No broken requirements found.`**
+  - `pytest` Results: **`43 passed, 0 failed, 0 skipped` (`1 warning in 0.68s`)**
+  - Artifact uploaded: `python-pytest-results` (`pytest-results.xml`)
 
 ---
 
@@ -32,7 +41,8 @@
 
 - **Python (`backend\.venv\Scripts\python.exe -m pytest backend/tests -v`)**: **`43 passed in 3.05s`** (`0` failed, `0` skipped).
 - **.NET Debug & Release Builds (`dotnet build desktop\EquipmentHealthAI.sln --no-restore -c Debug|Release`)**: **Passed** (`0 Warning(s)`, `0 Error(s)`).
-- **C# `xUnit` Tests (`dotnet test`)**: **Blocked on Host (`0x800711C7`)** by Windows Smart App Control; **15 authored tests** awaiting GitHub Actions `windows-latest` CI run.
+- **C# `xUnit` Tests (`dotnet test`)**: **Passed in GitHub Actions CI (`15 passed, 0 failed, 0 skipped`)** on `windows-latest`; still **Blocked on Local Host (`0x800711C7`)** by Windows Smart App Control.
+- **Interactive WPF Desktop Verification**: **Pending** — CI `xUnit` tests do not replace interactive WPF UI testing; manual desktop verification and `docs/screenshots/` still require an authorized interactive Windows environment.
 - **Part D Live PDF Content Inspection (`pypdf.PdfReader`)**: Confirmed `8` pages containing `EquipmentHealth AI`, `UCI AI4I 2020`, `CC BY 4.0`, `v1.0.0`, `Advisory Only`, and `statistical failure risk`.
 
 ---
@@ -51,4 +61,4 @@
 - **AC-4 (Aspirational PR-AUC >= 0.70, ROC-AUC >= 0.90)**: **Met** (`PR-AUC = 0.8733`, `ROC-AUC = 0.9768` on held-out test).
 - **AC-5 (WPF Disconnected state)**: **Pending Runtime Verification** (unit-tested in `MainViewModelTests`; blocked on host by SAC).
 - **AC-6 (Valid PDF + attribution + `report_history`)**: **Met** (verified with `pypdf.PdfReader` and live SQLite).
-- **AC-7 (`pytest` & `dotnet test` pass)**: **Partial** (`pytest`: 43/43 passed; `dotnet test`: pending GitHub Actions `windows-latest` CI).
+- **AC-7 (`pytest` & `dotnet test` pass)**: **Met in CI** (`pytest`: 43/43 passed locally & in CI; `dotnet test`: 15/15 passed in GitHub Actions `windows-latest` CI; local host `dotnet test` remains blocked by Smart App Control).
